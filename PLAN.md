@@ -67,12 +67,12 @@ demo take ~2 minutes; retries handle it, README warns judges.
 
 ## Submission checklist
 
-- [ ] DoraHacks account + hackathon registration (Noah)
+- [x] DoraHacks account + hackathon registration (Noah, 16 Dec 2026)
 - [x] Eligibility confirmed on official rules page 16 Dec 2026: Indonesia not excluded
 - [x] Public GitHub repo pushed (16 Dec, hafidz76/lumenguard), README accurate (LICENSE MIT already present, secret scan clean 16 Dec)
-- [ ] Fresh-clone run verified (install, test, demo)
-- [ ] Testnet tx hash(es) in README and submission form
-- [ ] Screenshots; optional demo video
+- [x] Fresh-clone run verified (install + test 23/23, 16 Dec 2026)
+- [x] Testnet tx hash(es) in README and submission draft
+- [x] Screenshots in README (docs/screenshots/, 16 Dec 2026); optional demo video still open
 - [x] Submission text draft (SUBMISSION.md); repo URL filled in
 - [ ] Submitted before 28 Dec WIB; proof screenshot saved
 

@@ -20,6 +20,21 @@ intent and the signature:
 Built for **Stellar Hacks: Full Orbit** (DoraHacks), testnet only. No mainnet
 claims: amounts are testnet XLM from Friendbot.
 
+## See it
+
+The policy-check UI (holds no keys, cannot sign) with five one-click
+scenarios:
+
+![LumenGuard policy-check UI](docs/screenshots/main.png)
+
+A valid 5 XLM invoice inside every cap is the only one allowed:
+
+![Valid invoice allowed](docs/screenshots/valid-allowed.png)
+
+A greedy agent proposing 500 XLM is denied before any key is touched:
+
+![Greedy 500 XLM proposal denied](docs/screenshots/greedy-denied.png)
+
 ## Who it is for
 
 - People giving AI agents a small operating wallet (bounties, API credits,
