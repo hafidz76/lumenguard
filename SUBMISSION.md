@@ -1,7 +1,7 @@
 # Submission draft — Stellar Hacks: Full Orbit (DoraHacks)
 
 Draft only. Noah submits himself before 28 Dec WIB; deadline
-29 Dec 2026 20:00 UTC. Fill in repo URL after the 21 Dec push.
+29 Dec 2026 20:00 UTC. Repo pushed 16 Dec 2026: https://github.com/hafidz76/lumenguard
 
 ## Project name
 
@@ -51,7 +51,7 @@ need hard, auditable caps.
 - First prototype tx:
   `975535c52c2ffe41a14e1509a80f3489b2d43027322184921b0ab77610403659`
   (ledger 6282751, memo `inv:demo-001`)
-- Repo: <TODO after Noah approves name and pushes, target 21 Dec>
+- Repo: https://github.com/hafidz76/lumenguard
 
 ## Who it is for
 

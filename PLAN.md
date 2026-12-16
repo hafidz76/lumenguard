@@ -54,7 +54,7 @@ demo take ~2 minutes; retries handle it, README warns judges.
   config file; polish UI copy; screenshot for submission.
 - **19-20 Dec** — Hardening: error paths (unfunded destination, Horizon
   timeout), more tests, README examples with real outputs.
-- **21 Dec** — Noah approves GitHub repo name; push public repo (hafidz76).
+- **16 Dec** — Noah approved name LumenGuard and early push; public repo live: https://github.com/hafidz76/lumenguard
   Fresh clone test: `npm install && npm test && npm run demo`.
 - **22-23 Dec** — Optional 60-90s demo video (screen recording of demo run).
   Submission draft text written and reviewed.
@@ -69,17 +69,17 @@ demo take ~2 minutes; retries handle it, README warns judges.
 
 - [ ] DoraHacks account + hackathon registration (Noah)
 - [x] Eligibility confirmed on official rules page 16 Dec 2026: Indonesia not excluded
-- [ ] Public GitHub repo pushed, README accurate (LICENSE MIT already present, secret scan clean 16 Dec)
+- [x] Public GitHub repo pushed (16 Dec, hafidz76/lumenguard), README accurate (LICENSE MIT already present, secret scan clean 16 Dec)
 - [ ] Fresh-clone run verified (install, test, demo)
 - [ ] Testnet tx hash(es) in README and submission form
 - [ ] Screenshots; optional demo video
-- [x] Submission text draft (SUBMISSION.md); repo URL still TODO
+- [x] Submission text draft (SUBMISSION.md); repo URL filled in
 - [ ] Submitted before 28 Dec WIB; proof screenshot saved
 
 ## Noah must do himself
 
 1. DoraHacks account + registration (his identity, his account).
-2. Approve repo name and the GitHub push.
+2. ~~Approve repo name and the GitHub push.~~ Done 16 Dec.
 3. If winning: Didit ID/selfie check and W-8BEN form, provide XLM payout
    address. Cosmo never handles ID documents or tax forms.
 
