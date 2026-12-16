@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LumenGuard — agent payment guardrails on Stellar</title>
+<style>
+body{font-family:system-ui;max-width:680px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+label{display:block;margin:.6rem 0}input,textarea{width:100%;padding:.5rem;box-sizing:border-box}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+button{padding:.6rem 1.2rem;margin:.8rem .4rem 0 0;cursor:pointer}
+.preset{padding:.35rem .8rem;font-size:.9em}
+#verdict{margin-top:1rem;padding:1rem;border-radius:8px;display:none}
+#verdict.ok{background:#e6f7e6;border:1px solid #2a7d2a}
+#verdict.no{background:#fdeaea;border:1px solid #b03030}
+pre{background:#111;color:#0f0;padding:1rem;overflow:auto;border-radius:8px}
+small{color:#555}
+</style>
+</head><body>
+<h1>LumenGuard</h1>
+<p>An AI agent proposes a payment. A deterministic policy — per-transaction cap,
+daily cap, destination allowlist, memo binding, expiry, replay protection —
+decides <em>before</em> any key signs. Approved invoices settle on Stellar
+testnet and the receipt is verified against the memo. This page only evaluates
+policy; it holds no keys and cannot sign.</p>
+<p><small>Verified testnet payment:
+<a href="https://stellar.expert/explorer/testnet/tx/975535c52c2ffe41a14e1509a80f3489b2d43027322184921b0ab77610403659">975535c5…03659</a>
+(5 XLM, memo <code>inv:demo-001</code>)</small></p>
+
+<h2>Try a scenario</h2>
+<button class="preset" data-preset="valid">Valid invoice</button>
+<button class="preset" data-preset="greedy">Greedy agent (500 XLM)</button>
+<button class="preset" data-preset="allowlist">Unknown destination</button>
+<button class="preset" data-preset="daily">Daily cap nearly spent</button>
+<button class="preset" data-preset="replay">Replay paid invoice</button>
+
+<label>Invoice ID <input id="id" value="demo-001"></label>
+<label>Destination (G...) <input id="destination"
+  value="GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"></label>
+<div class="row">
+<label>Amount (XLM, testnet) <input id="amount" type="number" value="5" step="any"></label>
+<label>Already spent today (XLM) <input id="spent" type="number" value="0" step="any"></label>
+<label>Per-transaction cap (XLM) <input id="cap" type="number" value="25" step="any"></label>
+<label>Daily cap (XLM) <input id="daily" type="number" value="100" step="any"></label>
+</div>
+<label>Allowlist (one G... per line, empty = any destination)
+<textarea id="allowlist" rows="2"></textarea></label>
+<button id="go">Evaluate policy</button>
+<div id="verdict"></div>
+<pre id="out">Result appears here.</pre>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const MERCHANT = "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+const OTHER = "GBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB";
+const presets = {
+  valid:     { id: "demo-001", destination: MERCHANT, amount: 5,   spent: 0,  allowlist: "" },
+  greedy:    { id: "demo-greedy", destination: MERCHANT, amount: 500, spent: 0, allowlist: "" },
+  allowlist: { id: "demo-002", destination: OTHER, amount: 5, spent: 0, allowlist: MERCHANT },
+  daily:     { id: "demo-003", destination: MERCHANT, amount: 5, spent: 98, allowlist: "" },
+  replay:    { id: "demo-001", destination: MERCHANT, amount: 5, spent: 5, allowlist: "", replay: true },
+};
+let replayHistory = [];
+document.querySelectorAll("[data-preset]").forEach((btn) => {
+  btn.onclick = () => {
+    const p = presets[btn.dataset.preset];
+    $("id").value = p.id; $("destination").value = p.destination;
+    $("amount").value = p.amount; $("spent").value = p.spent;
+    $("allowlist").value = p.allowlist;
+    replayHistory = p.replay ? [{ id: p.id, amountXlm: 5, at: Date.now() }] : [];
+    evaluate();
+  };
+});
+async function evaluate() {
+  const invoice = { id: $("id").value.trim(),
+    destination: $("destination").value.trim(),
+    amountXlm: Number($("amount").value) };
+  const history = [...replayHistory];
+  const spent = Number($("spent").value);
+  if (spent > 0 && !replayHistory.length)
+    history.push({ id: "earlier-today", amountXlm: spent, at: Date.now() });
+  const policy = {
+    perTxCapXlm: Number($("cap").value),
+    dailyCapXlm: Number($("daily").value),
+    allowlist: $("allowlist").value.split(/\s+/).filter(Boolean),
+  };
+  const r = await fetch("/api/evaluate", { method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ invoice, policy, history }) });
+  const result = await r.json();
+  const box = $("verdict");
+  box.style.display = "block";
+  box.className = result.allowed ? "ok" : "no";
+  box.innerHTML = result.allowed
+    ? "<strong>ALLOWED</strong> — policy passes; the CLI may sign and settle on testnet with memo <code>" +
+      result.memo + "</code>."
+    : "<strong>DENIED</strong> — no key is touched.<ul>" +
+      (result.reasons || [result.error]).map((x) => "<li>" + x + "</li>").join("") + "</ul>";
+  $("out").textContent = JSON.stringify(result, null, 2);
+}
+$("go").onclick = evaluate;
+</script></body></html>

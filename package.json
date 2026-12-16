@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.0.0"
+  },
+  "description": "Spending guardrails + invoice payments for AI agents on Stellar testnet",
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "name": "lumenguard",
+  "scripts": {
+    "demo": "node src/demo.js",
+    "start": "node src/server.js",
+    "cli": "node src/cli.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "0.2.0"
+}
