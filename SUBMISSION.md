@@ -53,6 +53,17 @@ need hard, auditable caps.
   (ledger 6282751, memo `inv:demo-001`)
 - Repo: https://github.com/hafidz76/lumenguard
 
+## Why this shape
+
+Guardrails can also be on-chain vaults, smart accounts, or hosted approval
+backends. LumenGuard is deliberately the smallest auditable layer: a pure,
+zero-dependency policy engine readable in one sitting, classic payments
+bound to invoices by memo, and receipts verifiable from Horizon without
+trusting our UI or any server. No account, backend, or contract deployment —
+clone, `npm test`, `npm run demo`, and every claim is checkable in minutes
+(`AGENTS.md` is the judge quickstart). The trade-off is stated plainly:
+enforcement is process-level today; Soroban delegation is the roadmap.
+
 ## Who it is for
 
 Anyone giving an AI agent a small operating wallet who wants hard caps

@@ -20,6 +20,19 @@ intent and the signature:
 Built for **Stellar Hacks: Full Orbit** (DoraHacks), testnet only. No mainnet
 claims: amounts are testnet XLM from Friendbot.
 
+## Why this shape
+
+Agent-payment guardrails can also be built as on-chain vaults, smart
+accounts, or hosted approval backends. LumenGuard is intentionally the
+smallest auditable layer instead: a pure, zero-dependency policy engine an
+operator can read in one sitting, classic Stellar payments bound to invoices
+by memo, and receipts anyone can verify from Horizon without trusting our
+UI or a server. No account, no backend, no contract deployment — clone,
+`npm test`, `npm run demo`, and every claim in this README is checkable in
+minutes. The trade-off is explicit: enforcement lives in the payer's
+process today, with Soroban smart-account delegation as the roadmap so caps
+eventually hold on-chain too.
+
 ## See it
 
 The policy-check UI (holds no keys, cannot sign) with five one-click
