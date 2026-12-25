@@ -101,7 +101,15 @@ replay protection survive restarts. Both files are git-ignored.
 
 ## Verified testnet transactions
 
-Latest demo run (16 Dec 2026):
+Latest demo run (22 Dec 2026, the run shown in the demo video):
+
+- Hash: `8005bf0719e8d158e2dc87115d8db7cd0e15d22be51bc0100cc69d564cbc2f8b`
+- Ledger: 6376961
+- Explorer: https://stellar.expert/explorer/testnet/tx/8005bf0719e8d158e2dc87115d8db7cd0e15d22be51bc0100cc69d564cbc2f8b
+- 5 XLM payment settled after a 500 XLM attempt was denied pre-signing by the
+  guardrails; Horizon-verified.
+
+Earlier demo run (16 Dec 2026):
 
 - Hash: `9bcac22d26b713c57e609e942739486cf226dcad38b5cb3f4d88a2ab9ac1525a`
 - Ledger: 6282818
